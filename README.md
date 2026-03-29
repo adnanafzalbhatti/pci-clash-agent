@@ -67,25 +67,25 @@ Column names are case-insensitive and common aliases are auto-mapped (e.g. `lat`
 
 | Column | Required | Description |
 |---|---|---|
-| `NodeId` | ✅ | Source node identifier |
-| `ENodeBFunctionId` | ✅ | eNB function ID |
-| `EUtranCellFDDId` | ✅ | Source cell ID (must match `CellID` in networkcsv) |
-| `EUtranFreqRelationId` | ✅ | EARFCN of the relation |
-| `EUtranCellRelationId` | ✅ | Relation ID or target cell ID |
-| `isHoAllowed` | optional | Handover allowed flag |
+| `SiteId` | ✅ | Source site identifier |
+| `FunctionId` | ✅ | Network function ID |
+| `SourceCellId` | ✅ | Source cell ID (must match `CellID` in networkcsv) |
+| `EARFCN` | ✅ | Downlink frequency of the relation |
+| `RelationId` | ✅ | Relation ID or target cell ID |
+| `HandoverAllowed` | optional | Handover allowed flag |
 | `Vendor` | optional | Source vendor |
 | `Target_Cell` | optional | Direct target cell ID (preferred over resolving from relation ID) |
 | `PCI` | optional | PCI of the target cell |
 
-### `enbid.xlsx` — eNB ID mapping (optional)
+### `enbid.xlsx` — Basestation ID mapping (optional)
 
-Used to resolve `EUtranCellRelationId` entries in the `310410-ENBID-CELLID` format.
+Used to resolve `RelationId` entries in the `310410-BASESTATIONID-CELLID` format.
 
 | Column | Description |
 |---|---|
-| `NodeId` | Node name |
-| `ENodeBFunctionId` | eNB function ID |
-| `eNBId` | Numeric eNB ID |
+| `SiteId` | Site name |
+| `FunctionId` | Network function ID |
+| `BasestationId` | Numeric basestation ID |
 
 ---
 

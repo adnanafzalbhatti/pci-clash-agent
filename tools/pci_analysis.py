@@ -164,14 +164,14 @@ def analyze_lte_pci(network_file: str, relations_file: str, enbid_file: str = No
             enb_path = os.path.join(DATA_DIR, enbid_file)
             try:
                 enb_df = pd.read_csv(enb_path)
-                enb_to_node = {str(r['eNBId']).strip(): get_core_node(r['NodeId'])
+                enb_to_node = {str(r['BasestationId']).strip(): get_core_node(r['SiteId'])
                                for _, r in enb_df.iterrows()}
             except Exception:
                 pass
 
         neighbor_nodes, neighbor_cells = {}, {}
         for _, row in rel_df.iterrows():
-            src = str(row['EUtranCellFDDId']).strip()
+            src = str(row['SourceCellId']).strip()
             if not src or src == 'nan': continue
             if src not in neighbor_nodes:
                 neighbor_nodes[src] = set(); neighbor_cells[src] = set()
@@ -180,7 +180,7 @@ def analyze_lte_pci(network_file: str, relations_file: str, enbid_file: str = No
                 neighbor_cells[src].add(tgt_cell)
                 neighbor_nodes[src].add(get_core_node(tgt_cell.split('_')[0]))
                 continue
-            tgt_rel = str(row.get('EUtranCellRelationId', 'nan')).strip()
+            tgt_rel = str(row.get('RelationId', 'nan')).strip()
             if tgt_rel == 'nan': continue
             if tgt_rel.startswith('310410-'):
                 parts = tgt_rel.split('-')
@@ -232,11 +232,11 @@ def analyze_lte_pci(network_file: str, relations_file: str, enbid_file: str = No
                 })
 
         rel_clean = rel_df.dropna(subset=['Target_Cell', 'PCI'])
-        for src_id, group in rel_clean.groupby('EUtranCellFDDId'):
+        for src_id, group in rel_clean.groupby('SourceCellId'):
             src_id = str(src_id).strip()
             if src_id not in cell_to_sector: continue
             src_info = cell_to_sector[src_id]
-            for (earfcn, pci), sub in group.groupby(['EUtranFreqRelationId', 'PCI']):
+            for (earfcn, pci), sub in group.groupby(['EARFCN', 'PCI']):
                 valid = [str(t).strip() for t in sub['Target_Cell'].dropna().unique()
                          if str(t).strip() in cell_to_sector]
                 if len(valid) <= 1: continue

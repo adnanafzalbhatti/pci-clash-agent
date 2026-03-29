@@ -1,4 +1,4 @@
-NodeId,ENodeBFunctionId,EUtranCellFDDId,EUtranFreqRelationId,EUtranCellRelationId,isHoAllowed,Vendor,Target_Cell,PCI
+SiteId,FunctionId,SourceCellId,EARFCN,RelationId,HandoverAllowed,Vendor,Target_Cell,PCI
 ALPHA001,1,ALPHA001_A_1,650,rel_1,TRUE,Ericsson,BETA002_A_1,200
 ALPHA001,1,ALPHA001_A_1,650,rel_2,TRUE,Ericsson,GAMMA003_A_1,142
 BETA002,1,BETA002_A_1,650,rel_3,TRUE,Nokia,ALPHA001_A_1,200
